@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf6f1">
+  <title>Todos con Rosana · Campaña solidaria</title>
+  <meta name="description" content="Sumate a la colecta solidaria para acompañar a Rosana y a su familia. Cada pequeño gesto hace una gran diferencia.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Todos con Rosana">
+  <meta property="og:description" content="Sumate a la colecta solidaria para acompañar a Rosana y a su familia.">
+  <meta property="og:url" content="https://todosconrosana.github.io/">
+  <meta property="og:image" content="https://todosconrosana.github.io/assets/compartir.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Todos con Rosana · Campaña solidaria para Rosana Rechencq">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Ir al contenido</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">♡</span> Todos con Rosana</a>
+      <a class="button header-action" href="#ayudar" data-event="donate_click">Quiero ayudar</a>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <section class="wrap hero" id="inicio" aria-labelledby="titulo">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> Campaña solidaria para Rosana Rechencq</p>
+        <h1 id="titulo">Hola, necesitamos de <em>tu ayuda</em></h1>
+        <p class="hero-description">Cada pequeño gesto hace una gran diferencia.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#ayudar" data-event="donate_click"><span aria-hidden="true">♡</span> Quiero ayudar</a>
+          <a class="button outline" href="https://wa.me/?text=Sumate%20a%20Todos%20con%20Rosana%20https%3A%2F%2Ftodosconrosana.github.io%2F" target="_blank" rel="noopener noreferrer" data-share>Compartir esta causa</a>
+        </div>
+      </div>
+      <figure class="portrait" id="retrato">
+        <div class="portrait-placeholder">
+          <span class="portrait-heart" aria-hidden="true">♡</span>
+          <span>Espacio para la foto de Rosana</span>
+        </div>
+        <img id="foto" alt="" hidden>
+      </figure>
+    </section>
+
+    <section class="donation-band" id="ayudar" aria-labelledby="ayudar-titulo">
+      <div class="wrap donation-layout">
+        <div>
+          <p class="eyebrow"><span aria-hidden="true"></span> Cómo ayudar</p>
+          <h2 id="ayudar-titulo">Tu aporte ayuda</h2>
+          <p>Cualquier aporte es bienvenido. Las transferencias se realizan directamente a la cuenta indicada.</p>
+        </div>
+        <div class="bank-card">
+          <p class="bank-label">Alias bancario</p>
+          <div class="alias-row">
+            <strong class="alias" id="alias">alias.a.confirmar</strong>
+            <button class="button primary copy-button" id="copiar" type="button" disabled><span class="copy-icon" aria-hidden="true"></span> Copiar alias</button>
+          </div>
+          <dl class="bank-details">
+            <div><dt>Titular</dt><dd id="titular">Por confirmar</dd><dd id="relacion" class="bank-relationship" hidden></dd></div>
+            <div><dt>Banco o billetera</dt><dd id="banco">Por confirmar</dd></div>
+          </dl>
+          <p id="estado-alias" class="status" role="status">Los datos de transferencia están pendientes de confirmación.</p>
+          <figure id="qr" class="qr" hidden>
+            <img id="qr-imagen" width="160" height="160" alt="Código QR de la cuenta para transferencias" loading="lazy">
+            <figcaption>Escaneá el código desde tu app bancaria.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap story" aria-labelledby="historia-titulo">
+      <div>
+        <h2 id="historia-titulo">Acompañemos a Rosana</h2>
+      </div>
+      <div class="story-text">
+        <p>Nuestra querida Rosana está atravesando un cáncer de mama avanzado y actualmente se encuentra internada en Bariloche, en una situación de salud muy delicada.</p>
+        <p>Durante todo este tiempo, su familia ha realizado un enorme esfuerzo económico para afrontar los tratamientos, los gastos médicos y todo lo que implica acompañarla en este difícil camino.</p>
+        <p>Por eso, decidimos organizar esta colecta solidaria para ayudar a aliviar la carga económica de su familia y permitirles concentrarse en lo más importante: estar juntos y acompañarla.</p>
+        <p>Cualquier aporte, por pequeño que sea, significa muchísimo para nosotros. Si no podés colaborar económicamente, compartir esta campaña también es una gran ayuda.</p>
+        <p>Gracias de corazón por acompañarnos, por la solidaridad y por cada muestra de cariño.</p>
+      </div>
+    </section>
+
+    <section class="wrap optional" id="recaudacion" aria-labelledby="recaudacion-titulo" hidden>
+      <h2 id="recaudacion-titulo">Recaudación</h2>
+      <p><strong id="recaudado"></strong> de <span id="objetivo"></span></p>
+      <progress id="progreso" aria-label="Progreso de la colecta"></progress>
+      <p>Última actualización <time id="fecha-recaudacion"></time></p>
+    </section>
+
+    <section class="wrap accompany" id="acompananos" aria-labelledby="acompananos-titulo">
+      <h2 id="acompananos-titulo">Acompañanos</h2>
+      <div class="accompany-actions">
+        <a class="button outline" href="https://wa.me/?text=Sumate%20a%20Todos%20con%20Rosana%20https%3A%2F%2Ftodosconrosana.github.io%2F" target="_blank" rel="noopener noreferrer" data-share>Compartir por WhatsApp</a>
+        <a class="button outline" id="mensaje" data-event="contact_click" hidden>Escribirnos por correo</a>
+      </div>
+      <p id="contacto-disponible" hidden>Escribinos para hacer una consulta o enviarle un mensaje de apoyo a Rosana.</p>
+      <p id="contacto-pendiente">El correo de la campaña está pendiente de confirmación.</p>
+    </section>
+
+    <section class="wrap optional" id="actualizaciones" aria-labelledby="actualizaciones-titulo" hidden>
+      <h2 id="actualizaciones-titulo">Actualizaciones</h2>
+      <div id="lista-actualizaciones"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">♡</span> Todos con Rosana</a>
+        <p>Campaña solidaria para Rosana Rechencq</p>
+      </div>
+      <div>
+        <p class="thanks">Gracias por ser parte de esta red de solidaridad</p>
+        <div class="footer-links">
+          <a id="correo" data-event="contact_click" hidden></a>
+          <a id="instagram" hidden>Instagram</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
