@@ -1,56 +1,55 @@
 "use strict";
 
 const porId = (id) => document.getElementById(id);
-const moneda = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS" });
 const fechaLarga = new Intl.DateTimeFormat("es-AR", { dateStyle: "long", timeZone: "UTC" });
 
 function registrarEvento(nombre) {
-  document.dispatchEvent(new CustomEvent("campana:evento", { detail: { nombre } }));
+  document.dispatchEvent(new CustomEvent("colecta:evento", { detail: { nombre } }));
 }
 
 document.querySelectorAll("[data-event]").forEach((enlace) => {
   enlace.addEventListener("click", () => registrarEvento(enlace.dataset.event));
 });
 
-const mensajeWhatsApp = encodeURIComponent(campaña.mensajeWhatsApp + "\n" + campaña.url);
+const mensajeWhatsApp = encodeURIComponent(colecta.mensajeWhatsApp + "\n" + colecta.url);
 document.querySelectorAll("[data-share]").forEach((enlace) => {
   enlace.href = "https://wa.me/?text=" + mensajeWhatsApp;
   enlace.addEventListener("click", () => registrarEvento("share_whatsapp"));
 });
 
-if (campaña.foto.ruta) {
+if (colecta.foto.ruta) {
   const foto = porId("foto");
   const espacio = document.querySelector(".portrait-placeholder");
   foto.addEventListener("load", () => {
     espacio.hidden = true;
     foto.hidden = false;
   });
-  foto.alt = campaña.foto.descripcion;
-  foto.src = campaña.foto.ruta;
+  foto.alt = colecta.foto.descripcion;
+  foto.src = colecta.foto.ruta;
 }
 
-const alias = campaña.transferencia.alias.trim();
+const alias = colecta.transferencia.alias.trim();
 const estadoAlias = porId("estado-alias");
 const botonCopiar = porId("copiar");
-porId("titular").textContent = campaña.transferencia.titular.trim() || "Por confirmar";
-const relacion = campaña.transferencia.relacion?.trim();
+porId("titular").textContent = colecta.transferencia.titular.trim() || "Por confirmar";
+const relacion = colecta.transferencia.relacion?.trim();
 if (relacion) {
   porId("relacion").textContent = relacion;
   porId("relacion").hidden = false;
 }
-porId("banco").textContent = campaña.transferencia.banco.trim() || "Por confirmar";
+porId("banco").textContent = colecta.transferencia.banco.trim() || "Por confirmar";
 
 if (alias && alias.toLowerCase() !== "alias.a.confirmar") {
   porId("alias").textContent = alias;
   botonCopiar.disabled = false;
   estadoAlias.textContent = "";
 
-  if (campaña.transferencia.qr) {
+  if (colecta.transferencia.qr) {
     const imagenQr = porId("qr-imagen");
     // La imagen debe poder cargar antes de revelar el espacio que la contiene.
     imagenQr.loading = "eager";
     imagenQr.addEventListener("load", () => { porId("qr").hidden = false; });
-    imagenQr.src = campaña.transferencia.qr;
+    imagenQr.src = colecta.transferencia.qr;
   }
 }
 
@@ -99,20 +98,25 @@ botonCopiar.addEventListener("click", async () => {
   registrarEvento("copy_alias");
 });
 
-const correo = campaña.correo.trim();
+const correo = colecta.correo.trim();
 if (correo) {
-  const destino = "mailto:" + correo;
-  porId("correo").href = destino;
-  porId("correo").textContent = correo;
-  porId("correo").hidden = false;
-  porId("mensaje").href = destino;
-  porId("mensaje").hidden = false;
-  porId("contacto-pendiente").hidden = true;
-  porId("contacto-disponible").hidden = false;
+  for (const id of ["correo", "correo-contacto"]) {
+    const texto = porId(id);
+    texto.textContent = correo;
+    texto.hidden = false;
+  }
+
+  const boton = porId("boton-contacto");
+  const panel = porId("contacto");
+  boton.hidden = false;
+  boton.addEventListener("click", () => {
+    panel.hidden = !panel.hidden;
+    boton.setAttribute("aria-expanded", String(!panel.hidden));
+  });
 }
 
-if (campaña.instagram) {
-  porId("instagram").href = campaña.instagram;
+if (colecta.instagram) {
+  porId("instagram").href = colecta.instagram;
   porId("instagram").hidden = false;
 }
 
@@ -127,19 +131,8 @@ function escribirFecha(elemento, fecha) {
   elemento.textContent = fechaLarga.format(new Date(fecha));
 }
 
-const { visible, monto, objetivo, fecha } = campaña.recaudacion;
-if (visible && Number.isFinite(monto) && monto >= 0 &&
-    Number.isFinite(objetivo) && objetivo > 0 && fechaValida(fecha)) {
-  porId("recaudado").textContent = moneda.format(monto);
-  porId("objetivo").textContent = moneda.format(objetivo);
-  porId("progreso").max = objetivo;
-  porId("progreso").value = Math.min(monto, objetivo);
-  escribirFecha(porId("fecha-recaudacion"), fecha);
-  porId("recaudacion").hidden = false;
-}
-
-if (campaña.actualizaciones.visible) {
-  const novedades = campaña.actualizaciones.novedades
+if (colecta.actualizaciones.visible) {
+  const novedades = colecta.actualizaciones.novedades
     .filter((novedad) => fechaValida(novedad.fecha) && novedad.titulo && novedad.texto)
     .sort((a, b) => b.fecha.localeCompare(a.fecha));
 

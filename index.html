@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="format-detection" content="email=no">
   <meta name="theme-color" content="#faf6f1">
-  <title>Todos con Rosana · Campaña solidaria</title>
+  <title>Todos con Rosana · Colecta solidaria</title>
   <meta name="description" content="Sumate a la colecta solidaria para acompañar a Rosana y a su familia. Cada pequeño gesto hace una gran diferencia.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
@@ -14,7 +15,7 @@
   <meta property="og:image" content="https://todosconrosana.github.io/assets/compartir.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Todos con Rosana · Campaña solidaria para Rosana Rechencq">
+  <meta property="og:image:alt" content="Todos con Rosana · Colecta solidaria para Rosana Rechencq">
   <link rel="stylesheet" href="styles.css">
   <script src="config.js" defer></script>
   <script src="script.js" defer></script>
@@ -31,12 +32,17 @@
   <main id="contenido" tabindex="-1">
     <section class="wrap hero" id="inicio" aria-labelledby="titulo">
       <div class="hero-copy">
-        <p class="eyebrow"><span aria-hidden="true"></span> Campaña solidaria para Rosana Rechencq</p>
-        <h1 id="titulo">Hola, necesitamos de <em>tu ayuda</em></h1>
+        <p class="eyebrow"><span aria-hidden="true"></span> Colecta solidaria para Rosana Rechencq</p>
+        <h1 id="titulo">Necesitamos de <em>tu ayuda</em></h1>
         <p class="hero-description">Cada pequeño gesto hace una gran diferencia.</p>
         <div class="hero-actions">
           <a class="button primary" href="#ayudar" data-event="donate_click"><span aria-hidden="true">♡</span> Quiero ayudar</a>
           <a class="button outline" href="https://wa.me/?text=Sumate%20a%20Todos%20con%20Rosana%20https%3A%2F%2Ftodosconrosana.github.io%2F" target="_blank" rel="noopener noreferrer" data-share>Compartir esta causa</a>
+          <button class="button outline" id="boton-contacto" type="button" aria-expanded="false" aria-controls="contacto" data-event="contact_click" hidden>Contacto</button>
+        </div>
+        <div class="contact-panel" id="contacto" hidden>
+          <p>Para consultas o mensajes de apoyo, podés comunicarte con nosotros por correo.</p>
+          <span class="contact-email" id="correo-contacto"></span>
         </div>
       </div>
       <figure class="portrait" id="retrato">
@@ -71,37 +77,29 @@
             <figcaption>Escaneá el código desde tu app bancaria.</figcaption>
           </figure>
         </div>
+        <p class="donation-note">Al finalizar la colecta, compartiremos el total recaudado.</p>
       </div>
     </section>
 
     <section class="wrap story" aria-labelledby="historia-titulo">
-      <div>
-        <h2 id="historia-titulo">Acompañemos a Rosana</h2>
-      </div>
+      <h2 id="historia-titulo">Acompañemos a Rosana</h2>
       <div class="story-text">
         <p>Nuestra querida Rosana está atravesando un cáncer de mama avanzado y actualmente se encuentra internada en Bariloche, en una situación de salud muy delicada.</p>
         <p>Durante todo este tiempo, su familia ha realizado un enorme esfuerzo económico para afrontar los tratamientos, los gastos médicos y todo lo que implica acompañarla en este difícil camino.</p>
-        <p>Por eso, decidimos organizar esta colecta solidaria para ayudar a aliviar la carga económica de su familia y permitirles concentrarse en lo más importante: estar juntos y acompañarla.</p>
-        <p>Cualquier aporte, por pequeño que sea, significa muchísimo para nosotros. Si no podés colaborar económicamente, compartir esta campaña también es una gran ayuda.</p>
+        <p>Por eso, familiares y amigos, decidimos organizar esta colecta solidaria para ayudar a aliviar la carga económica de su familia y permitirles concentrarse en lo más importante: estar juntos y acompañarla.</p>
+        <p>Cualquier aporte, por pequeño que sea, significa muchísimo para Rosana y su familia. Si no podés colaborar económicamente, compartir esta colecta solidaria también es una gran ayuda.</p>
         <p>Gracias de corazón por acompañarnos, por la solidaridad y por cada muestra de cariño.</p>
       </div>
-    </section>
-
-    <section class="wrap optional" id="recaudacion" aria-labelledby="recaudacion-titulo" hidden>
-      <h2 id="recaudacion-titulo">Recaudación</h2>
-      <p><strong id="recaudado"></strong> de <span id="objetivo"></span></p>
-      <progress id="progreso" aria-label="Progreso de la colecta"></progress>
-      <p>Última actualización <time id="fecha-recaudacion"></time></p>
+      <figure class="family-photo">
+        <img src="assets/rosana-y-su-familia.jpg" alt="Rosana con su familia y su perro durante un cumpleaños" width="960" height="1280" loading="lazy">
+      </figure>
     </section>
 
     <section class="wrap accompany" id="acompananos" aria-labelledby="acompananos-titulo">
       <h2 id="acompananos-titulo">Acompañanos</h2>
       <div class="accompany-actions">
         <a class="button outline" href="https://wa.me/?text=Sumate%20a%20Todos%20con%20Rosana%20https%3A%2F%2Ftodosconrosana.github.io%2F" target="_blank" rel="noopener noreferrer" data-share>Compartir por WhatsApp</a>
-        <a class="button outline" id="mensaje" data-event="contact_click" hidden>Escribirnos por correo</a>
       </div>
-      <p id="contacto-disponible" hidden>Escribinos para hacer una consulta o enviarle un mensaje de apoyo a Rosana.</p>
-      <p id="contacto-pendiente">El correo de la campaña está pendiente de confirmación.</p>
     </section>
 
     <section class="wrap optional" id="actualizaciones" aria-labelledby="actualizaciones-titulo" hidden>
@@ -114,12 +112,12 @@
     <div class="wrap footer-inner">
       <div>
         <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">♡</span> Todos con Rosana</a>
-        <p>Campaña solidaria para Rosana Rechencq</p>
+        <p>Colecta solidaria para Rosana Rechencq</p>
       </div>
       <div>
         <p class="thanks">Gracias por ser parte de esta red de solidaridad</p>
         <div class="footer-links">
-          <a id="correo" data-event="contact_click" hidden></a>
+          <span id="correo" hidden></span>
           <a id="instagram" hidden>Instagram</a>
         </div>
       </div>
